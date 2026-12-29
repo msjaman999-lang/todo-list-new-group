@@ -1,4 +1,9 @@
-from task_manager import add_task, remove_task, display_tasks
+from task_manager import (
+    add_task,
+    remove_task,
+    display_tasks,
+    search_task
+)
 
 
 # Main function
@@ -10,7 +15,8 @@ def main():
         print("1. Add Task")
         print("2. Remove Task")
         print("3. Display Tasks")
-        print("4. Exit")
+        print("4. Search Task")
+        print("5. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -47,6 +53,16 @@ def main():
             print(display_tasks(tasks))
 
         elif choice == '4':
+            search_term = input("Enter task name to search: ")
+            results = search_task(tasks, search_term)
+
+            if results:
+                print("\nSearch Results:")
+                print(display_tasks(results))
+            else:
+                print("Task not found.")
+
+        elif choice == '5':
             print("Exiting...")
             break
 
