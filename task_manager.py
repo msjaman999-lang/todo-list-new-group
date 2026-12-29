@@ -1,11 +1,27 @@
-# Add a new task
-def add_task(tasks, task):
-    task = task.strip()
+from datetime import datetime
 
-    if not task:
+
+# Add a new task
+def add_task(tasks, task, category, due_date):
+    task = task.strip()
+    category = category.strip()
+    due_date = due_date.strip()
+
+    if not task or not category or not due_date:
         return False
 
-    tasks.append(task)
+    try:
+        datetime.strptime(due_date, "%Y-%m-%d")
+    except ValueError:
+        return False
+
+    new_task = {
+        "task": task,
+        "category": category,
+        "due_date": due_date
+    }
+
+    tasks.append(new_task)
     return True
 
 
@@ -28,6 +44,8 @@ def display_tasks(tasks):
     result = ["Tasks:"]
 
     for i, task in enumerate(tasks, start=1):
-        result.append("{}. {}".format(i, task))
+        result.append("{}. {}".format(i, task["task"]))
+        result.append("   Category: {}".format(task["category"]))
+        result.append("   Deadline: {}".format(task["due_date"]))
 
     return "\n".join(result)

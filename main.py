@@ -1,4 +1,3 @@
-
 from task_manager import add_task, remove_task, display_tasks
 
 
@@ -17,31 +16,27 @@ def main():
 
         if choice == '1':
             task = input("Enter task to add: ")
+            category = input("Enter task category: ")
+            due_date = input("Enter deadline (YYYY-MM-DD): ")
 
-            if add_task(tasks, task):
-                print(
-                    "Task '{}' added successfully.".format(task.strip())
-                )
+            if add_task(tasks, task, category, due_date):
+                print("Task '{}' added successfully.".format(task.strip()))
             else:
-                print("Task cannot be empty.")
+                print("Invalid input! Please enter task, category and valid date.")
 
         elif choice == '2':
             print(display_tasks(tasks))
 
             if tasks:
                 try:
-                    task_number = int(
-                        input("Enter task number to remove: ")
-                    )
+                    task_number = int(input("Enter task number to remove: "))
 
                     removed_task = remove_task(tasks, task_number)
 
                     if removed_task is not None:
-                        print(
-                            "Task '{}' removed successfully.".format(
-                                removed_task
-                            )
-                        )
+                        print("Task '{}' removed successfully.".format(
+                            removed_task["task"]
+                        ))
                     else:
                         print("Task number not found.")
 
