@@ -65,3 +65,23 @@ def search_task(tasks, search_term):
             results.append(task)
 
     return results
+
+
+# Edit an existing task
+def edit_task(tasks, task_number, new_task, new_category):
+    if not isinstance(task_number, int):
+        return False
+
+    if task_number < 1 or task_number > len(tasks):
+        return False
+
+    new_task = new_task.strip()
+    new_category = new_category.strip()
+
+    if not new_task or not new_category:
+        return False
+
+    tasks[task_number - 1]["task"] = new_task
+    tasks[task_number - 1]["category"] = new_category
+
+    return True
