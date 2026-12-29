@@ -2,7 +2,8 @@ from task_manager import (
     add_task,
     remove_task,
     display_tasks,
-    search_task
+    search_task,
+    edit_task
 )
 
 
@@ -16,10 +17,12 @@ def main():
         print("2. Remove Task")
         print("3. Display Tasks")
         print("4. Search Task")
-        print("5. Exit")
+        print("5. Edit Task")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
 
+        # Add Task
         if choice == '1':
             task = input("Enter task to add: ")
             category = input("Enter task category: ")
@@ -28,15 +31,15 @@ def main():
             if add_task(tasks, task, category, due_date):
                 print("Task '{}' added successfully.".format(task.strip()))
             else:
-                print("Invalid input! Please enter task, category and valid date.")
+                print("Invalid input! Please enter valid information.")
 
+        # Remove Task
         elif choice == '2':
             print(display_tasks(tasks))
 
             if tasks:
                 try:
                     task_number = int(input("Enter task number to remove: "))
-
                     removed_task = remove_task(tasks, task_number)
 
                     if removed_task is not None:
@@ -49,9 +52,11 @@ def main():
                 except ValueError:
                     print("Please enter a valid number.")
 
+        # Display Tasks
         elif choice == '3':
             print(display_tasks(tasks))
 
+        # Search Task
         elif choice == '4':
             search_term = input("Enter task name to search: ")
             results = search_task(tasks, search_term)
@@ -62,7 +67,34 @@ def main():
             else:
                 print("Task not found.")
 
+        # Edit Task
         elif choice == '5':
+            print(display_tasks(tasks))
+
+            if tasks:
+                try:
+                    task_number = int(
+                        input("Enter task number to edit: ")
+                    )
+
+                    new_task = input("Enter new task name: ")
+                    new_category = input("Enter new category: ")
+
+                    if edit_task(
+                        tasks,
+                        task_number,
+                        new_task,
+                        new_category
+                    ):
+                        print("Task updated successfully.")
+                    else:
+                        print("Invalid task number or empty information.")
+
+                except ValueError:
+                    print("Please enter a valid number.")
+
+        # Exit
+        elif choice == '6':
             print("Exiting...")
             break
 
