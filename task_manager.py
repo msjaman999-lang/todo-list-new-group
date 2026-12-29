@@ -49,3 +49,19 @@ def display_tasks(tasks):
         result.append("   Deadline: {}".format(task["due_date"]))
 
     return "\n".join(result)
+
+
+# Search for a task
+def search_task(tasks, search_term):
+    search_term = search_term.strip().lower()
+
+    if not search_term:
+        return []
+
+    results = []
+
+    for task in tasks:
+        if search_term in task["task"].lower():
+            results.append(task)
+
+    return results
